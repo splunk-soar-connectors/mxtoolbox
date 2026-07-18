@@ -15,6 +15,7 @@
 #
 #
 import ipaddress
+from urllib.parse import quote
 
 import phantom.app as phantom
 import requests
@@ -22,6 +23,9 @@ import simplejson as json
 from phantom.app import ActionResult, BaseConnector
 
 from mxtoolbox_consts import *
+
+
+MXTOOLBOX_ALLOWED_LOOKUP_TYPES = {"a", "dns", "mx", "soa", "spf", "txt"}
 
 
 class MxtoolboxConnector(BaseConnector):
@@ -160,13 +164,14 @@ class MxtoolboxConnector(BaseConnector):
             ip = param[MXTOOLBOX_JSON_IP]
             ip = ipaddress.ip_address(ip).exploded
             domain = MXTOOLBOX_DOMAIN_LINK.format(domain=ip)
-
-            endpoint = MXTOOLBOX_BASE_ENDPOINT_URL.format(type="ptr", domain=domain)
+            command = "ptr"
 
         else:
+            if command not in MXTOOLBOX_ALLOWED_LOOKUP_TYPES:
+                return action_result.set_status(phantom.APP_ERROR, "Unsupported MxToolbox lookup type")
             domain = param[MXTOOLBOX_JSON_DOMAIN]
 
-            endpoint = MXTOOLBOX_BASE_ENDPOINT_URL.format(type=command, domain=domain)
+        endpoint = MXTOOLBOX_BASE_ENDPOINT_URL.format(type=command, domain=quote(str(domain), safe=""))
 
         ret_val, response = self._make_rest_call(endpoint, action_result)
 
@@ -187,8 +192,12 @@ class MxtoolboxConnector(BaseConnector):
         elif command == "soa":
             needed.extend(["Type", "Primary NS", "Responsible Email"])
 
+        information = response.get(MXTOOLBOX_JSON_RESP_KEY)
+        if not isinstance(information, list):
+            return action_result.set_status(phantom.APP_ERROR, "MxToolbox response did not contain lookup information")
+
         # Get the usable, important information from "Information"
-        for elem in response[MXTOOLBOX_JSON_RESP_KEY]:
+        for elem in information:
             temp_dict = {}
 
             for key, value in elem.items():
@@ -198,10 +207,10 @@ class MxtoolboxConnector(BaseConnector):
             if temp_dict:
                 action_result.add_data(temp_dict)
 
-        if len(response[MXTOOLBOX_JSON_RESP_KEY]) < 1:
+        if not information:
             return action_result.set_status(phantom.APP_ERROR, MXTOOLBOX_ERR_LOOKUP_NO_DATA_FOUND)
 
-        action_result.set_summary({"total_objects": len(response[MXTOOLBOX_JSON_RESP_KEY])})
+        action_result.set_summary({"total_objects": len(information)})
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
