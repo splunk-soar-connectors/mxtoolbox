@@ -1,6 +1,6 @@
 # File: mxtoolbox_connector.py
 #
-# Copyright (c) 2016-2025 Splunk Inc.
+# Copyright (c) 2016-2026 Splunk Inc.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -127,7 +127,7 @@ class MxtoolboxConnector(BaseConnector):
         self.save_progress(MXTOOLBOX_MESSAGE_GET_INCIDENT_TEST)
 
         # Call the rest call function
-        ret_val, response = self._make_rest_call(endpoint, action_result, params=param)
+        ret_val, _response = self._make_rest_call(endpoint, action_result, params=param)
 
         if phantom.is_fail(ret_val):
             self.debug_print(action_result.get_message())
