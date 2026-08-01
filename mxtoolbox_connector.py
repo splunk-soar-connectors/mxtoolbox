@@ -169,7 +169,9 @@ class MxtoolboxConnector(BaseConnector):
         else:
             if command not in MXTOOLBOX_ALLOWED_LOOKUP_TYPES:
                 return action_result.set_status(phantom.APP_ERROR, "Unsupported MxToolbox lookup type")
-            domain = param[MXTOOLBOX_JSON_DOMAIN]
+            domain = str(param[MXTOOLBOX_JSON_DOMAIN])
+            if domain in {".", ".."}:
+                return action_result.set_status(phantom.APP_ERROR, "Please provide a valid domain")
 
         endpoint = MXTOOLBOX_BASE_ENDPOINT_URL.format(type=command, domain=quote(str(domain), safe=""))
 
