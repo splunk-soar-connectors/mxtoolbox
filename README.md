@@ -1,7 +1,7 @@
 # MxToolbox
 
 Publisher: Splunk <br>
-Connector Version: 2.0.10 <br>
+Connector Version: 2.0.11 <br>
 Product Vendor: MxToolbox <br>
 Product Name: MxToolbox <br>
 Minimum Product Version: 5.1.0
