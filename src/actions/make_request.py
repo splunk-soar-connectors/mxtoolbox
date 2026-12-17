@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import json
+from urllib.parse import unquote
 
 import httpx2
 from soar_sdk.action_results import MakeRequestOutput
@@ -50,11 +51,13 @@ def http_action(params: MxToolboxMakeRequestParams, asset: Asset) -> MakeRequest
         )
 
     endpoint = params.endpoint.strip()
-    if endpoint.startswith(("http://", "https://")):
+    if not endpoint:
+        raise ActionFailure("The 'endpoint' parameter must not be empty")
+    if endpoint.lower().startswith(("http://", "https://")):
         raise ActionFailure(
             f"Invalid endpoint: {endpoint}. Do not include the base URL."
         )
-    path = endpoint.split("?", 1)[0].split("#", 1)[0]
+    path = unquote(endpoint.split("?", 1)[0].split("#", 1)[0])
     if any(segment in {".", ".."} for segment in path.split("/")):
         raise ActionFailure(
             f"Invalid endpoint: {endpoint}. Do not use '.' or '..' path segments."
@@ -123,7 +126,7 @@ def http_action(params: MxToolboxMakeRequestParams, asset: Asset) -> MakeRequest
             MXTOOLBOX_ERR_REQUEST_TIMEOUT.format(seconds=timeout)
         ) from None
     except Exception as e:
-        raise ActionFailure(f"Request failed: {e}") from None
+        raise ActionFailure(f"Request failed: {type(e).__name__}") from None
 
     return MakeRequestOutput(
         status_code=response.status_code, response_body=response.text

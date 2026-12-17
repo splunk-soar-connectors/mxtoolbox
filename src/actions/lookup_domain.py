@@ -21,7 +21,7 @@ from soar_sdk.logging import getLogger
 from soar_sdk.params import Param, Params
 
 from ..asset import Asset
-from ..helpers import lookup_rows
+from ..helpers import failed_result, lookup_rows
 from ..mxtoolbox_consts import (
     MXTOOLBOX_BASE_ENDPOINT_URL,
     MXTOOLBOX_BASE_FIELDS,
@@ -52,6 +52,14 @@ class LookupDomainOutput(PermissiveActionOutput):
     Domain_Name: str | None = OutputField(
         cef_types=["domain"], example_values=["a.iana-server.net"]
     )
+    Type: str | None = OutputField(example_values=["SOA"])
+    Value: str | None = OutputField(example_values=["spf1"])
+    Prefix: str | None = None
+    PrefixDesc: str | None = None
+    Description: str | None = OutputField(example_values=["v=spf1 -all"])
+    Record: str | None = None
+    Primary_NS: str | None = OutputField(example_values=["elliott.ns.cloudflare.com"])
+    Responsible_Email: str | None = OutputField(example_values=["dns@cloudflare.com"])
 
 
 class LookupDomainSummary(ActionOutput):
@@ -62,18 +70,21 @@ def lookup_domain(
     params: LookupDomainParams, soar: SOARClient[LookupDomainSummary], asset: Asset
 ) -> list[LookupDomainOutput]:
     logger.progress(MXTOOLBOX_USING_BASE_URL.format(base_url=MXTOOLBOX_BASE_URL))
-    command = params.type
-    if command not in MXTOOLBOX_LOOKUP_TYPES:
-        raise ActionFailure(MXTOOLBOX_ERR_UNSUPPORTED_TYPE)
-    domain = params.domain
-    if domain in {".", ".."}:
-        raise ActionFailure(MXTOOLBOX_ERR_INVALID_DOMAIN)
+    try:
+        command = params.type
+        if command not in MXTOOLBOX_LOOKUP_TYPES:
+            raise ActionFailure(MXTOOLBOX_ERR_UNSUPPORTED_TYPE)
+        domain = params.domain
+        if domain in {".", ".."}:
+            raise ActionFailure(MXTOOLBOX_ERR_INVALID_DOMAIN)
 
-    endpoint = MXTOOLBOX_BASE_ENDPOINT_URL.format(
-        type=command, domain=quote(domain, safe="")
-    )
-    needed = MXTOOLBOX_BASE_FIELDS + MXTOOLBOX_TYPE_FIELDS.get(command, [])
-    total, rows = lookup_rows(asset, endpoint, needed)
+        endpoint = MXTOOLBOX_BASE_ENDPOINT_URL.format(
+            type=command, domain=quote(domain, safe="")
+        )
+        needed = MXTOOLBOX_BASE_FIELDS + MXTOOLBOX_TYPE_FIELDS.get(command, [])
+        total, rows = lookup_rows(asset, endpoint, needed)
+    except ActionFailure as error:
+        return failed_result(error, "lookup domain", params)  # type: ignore[return-value]
 
     soar.set_summary(LookupDomainSummary(total_objects=total))
     soar.set_message(f"Total Objects: {total}")

@@ -22,7 +22,7 @@ from soar_sdk.logging import getLogger
 from soar_sdk.params import Param, Params
 
 from ..asset import Asset
-from ..helpers import lookup_rows
+from ..helpers import failed_result, lookup_rows
 from ..mxtoolbox_consts import (
     MXTOOLBOX_BASE_ENDPOINT_URL,
     MXTOOLBOX_BASE_FIELDS,
@@ -60,10 +60,15 @@ def lookup_ip(
     try:
         ip = ipaddress.ip_address(params.ip).exploded
     except ValueError:
-        raise ActionFailure(MXTOOLBOX_ERR_INVALID_IP) from None
+        return failed_result(  # type: ignore[return-value]
+            ActionFailure(MXTOOLBOX_ERR_INVALID_IP), "lookup ip", params
+        )
     domain = MXTOOLBOX_DOMAIN_LINK.format(domain=quote(ip, safe=":"))
     endpoint = MXTOOLBOX_BASE_ENDPOINT_URL.format(type="ptr", domain=domain)
-    total, rows = lookup_rows(asset, endpoint, [*MXTOOLBOX_BASE_FIELDS, "PTR"])
+    try:
+        total, rows = lookup_rows(asset, endpoint, [*MXTOOLBOX_BASE_FIELDS, "PTR"])
+    except ActionFailure as error:
+        return failed_result(error, "lookup ip", params)  # type: ignore[return-value]
 
     soar.set_summary(LookupIpSummary(total_objects=total))
     soar.set_message(f"Total Objects: {total}")

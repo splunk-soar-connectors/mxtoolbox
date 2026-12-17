@@ -18,8 +18,10 @@ import ssl
 from pathlib import Path
 
 import httpx2
+from soar_sdk.action_results import ActionResult
 from soar_sdk.exceptions import ActionFailure
 from soar_sdk.logging import getLogger
+from soar_sdk.params import Params
 
 from .asset import Asset
 from .mxtoolbox_consts import (
@@ -68,9 +70,9 @@ def make_rest_call(asset: Asset, endpoint: str) -> dict:
         raise ActionFailure(
             MXTOOLBOX_ERR_REQUEST_TIMEOUT.format(seconds=MXTOOLBOX_DEFAULT_TIMEOUT)
         ) from None
-    except httpx2.HTTPError as error:
+    except (httpx2.HTTPError, UnicodeEncodeError) as error:
         raise ActionFailure(
-            f"{MXTOOLBOX_ERR_SERVER_CONNECTION}. Error: {error}"
+            f"{MXTOOLBOX_ERR_SERVER_CONNECTION}. Error: {type(error).__name__}"
         ) from None
 
     try:
@@ -80,7 +82,7 @@ def make_rest_call(asset: Asset, endpoint: str) -> dict:
             f"{MXTOOLBOX_ERR_JSON_PARSE.format(url=endpoint, raw_text=response.text)}. Error: {error}"
         ) from None
 
-    if not 200 <= response.status_code <= 399:
+    if not 200 <= response.status_code <= 299:
         details = json.dumps(resp_json).replace("{", "").replace("}", "")
         raise ActionFailure(
             MXTOOLBOX_ERR_FROM_SERVER.format(
@@ -102,6 +104,8 @@ def lookup_rows(
 
     rows = []
     for elem in information:
+        if not isinstance(elem, dict):
+            continue
         row = {
             key.replace(" ", "_"): value for key, value in elem.items() if key in needed
         }
@@ -111,3 +115,10 @@ def lookup_rows(
     if not information:
         raise ActionFailure(MXTOOLBOX_ERR_LOOKUP_NO_DATA_FOUND)
     return len(information), rows
+
+
+def failed_result(
+    error: ActionFailure, action_name: str, params: Params
+) -> ActionResult:
+    error.set_action_name(action_name)
+    return ActionResult(False, str(error), param=params.model_dump())

@@ -23,7 +23,7 @@ def register_actions(app: App) -> App:
     app.make_request()(http_action)
     app.action(
         description="Returns the result of a lookup on a specific url",
-        verbose="Lookup types in mission control are limited to:<ul><li><b>mx</b></li><li><b>a</b></li><li><b>dns</b></li><li><b>spf</b></li><li><b>txt</b></li><li><b>soa</b></li></ul>There is support from MxToolbox for other types of lookups which can be specified within a playbook.",
+        verbose="Lookup types in mission control are limited to:<ul><li><b>mx</b></li><li><b>a</b></li><li><b>dns</b></li><li><b>spf</b></li><li><b>txt</b></li><li><b>soa</b></li></ul>For other MxToolbox lookup types, use the make request action.",
         action_type="investigate",
         read_only=True,
         render_as="json",

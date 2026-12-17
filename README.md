@@ -91,7 +91,7 @@ Returns the result of a lookup on a specific url
 Type: **investigate** <br>
 Read only: **True**
 
-Lookup types in mission control are limited to:<ul><li><b>mx</b></li><li><b>a</b></li><li><b>dns</b></li><li><b>spf</b></li><li><b>txt</b></li><li><b>soa</b></li></ul>There is support from MxToolbox for other types of lookups which can be specified within a playbook.
+Lookup types in mission control are limited to:<ul><li><b>mx</b></li><li><b>a</b></li><li><b>dns</b></li><li><b>spf</b></li><li><b>txt</b></li><li><b>soa</b></li></ul>For other MxToolbox lookup types, use the make request action.
 
 #### Action Parameters
 
@@ -112,6 +112,14 @@ action_result.data.\*.TTL | string | | 24 hrs |
 action_result.data.\*.Status | string | | [Green] |
 action_result.data.\*.IP_Address | string | `ip` | 10.1.1.99 |
 action_result.data.\*.Domain_Name | string | `domain` | a.iana-server.net |
+action_result.data.\*.Type | string | | SOA |
+action_result.data.\*.Value | string | | spf1 |
+action_result.data.\*.Prefix | string | | |
+action_result.data.\*.PrefixDesc | string | | |
+action_result.data.\*.Description | string | | v=spf1 -all |
+action_result.data.\*.Record | string | | |
+action_result.data.\*.Primary_NS | string | | elliott.ns.cloudflare.com |
+action_result.data.\*.Responsible_Email | string | | dns@cloudflare.com |
 action_result.summary.total_objects | numeric | | 4 |
 summary.total_objects | numeric | | 1 |
 summary.total_objects_successful | numeric | | 1 |

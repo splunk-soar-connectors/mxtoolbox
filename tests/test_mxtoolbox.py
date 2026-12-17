@@ -129,7 +129,30 @@ def test_connection_error_message(monkeypatch, asset):
     _install_transport(monkeypatch, handler)
     with pytest.raises(ActionFailure) as exc:
         helpers.make_rest_call(asset, "lookup/dns/example.com")
-    assert exc.value.message == "Connection failed. Error: boom"
+    assert exc.value.message == "Connection failed. Error: ConnectError"
+
+
+def test_invalid_token_is_not_leaked(monkeypatch, asset):
+    asset.api_token = "t\u00f6ken-secret"  # pragma: allowlist secret
+    _install_transport(
+        monkeypatch, lambda request: httpx2.Response(200, json=INFORMATION_OK)
+    )
+    with pytest.raises(ActionFailure) as exc:
+        helpers.make_rest_call(asset, "lookup/dns/example.com")
+    assert exc.value.message == "Connection failed. Error: UnicodeEncodeError"
+    assert "secret" not in exc.value.message
+
+
+def test_redirect_is_not_success(monkeypatch, asset):
+    _install_transport(
+        monkeypatch,
+        lambda request: httpx2.Response(
+            302, headers={"Location": "/elsewhere"}, json={"Error": "moved"}
+        ),
+    )
+    with pytest.raises(ActionFailure) as exc:
+        helpers.make_rest_call(asset, "lookup/dns/example.com")
+    assert exc.value.message.startswith("API failed, Status code: 302")
 
 
 def test_timeout_message(monkeypatch, asset):
@@ -209,22 +232,29 @@ def test_lookup_domain_rejects_dot_segments(monkeypatch, asset, domain):
     _install_transport(
         monkeypatch, lambda request: httpx2.Response(200, json=INFORMATION_OK)
     )
-    with pytest.raises(ActionFailure) as exc:
-        lookup_domain(LookupDomainParams(domain=domain, type="dns"), MagicMock(), asset)
+    result = lookup_domain(
+        LookupDomainParams(domain=domain, type="dns"), MagicMock(), asset
+    )
 
-    assert exc.value.message == "Please provide a valid domain"
+    assert result.get_status() is False
+    assert result.get_message() == (
+        "Action failure in lookup domain: Please provide a valid domain"
+    )
+    assert result.get_param() == {"domain": domain, "type": "dns"}
 
 
 def test_lookup_domain_unsupported_type(monkeypatch, asset):
     _install_transport(
         monkeypatch, lambda request: httpx2.Response(200, json=INFORMATION_OK)
     )
-    with pytest.raises(ActionFailure) as exc:
-        lookup_domain(
-            LookupDomainParams(domain="example.com", type="ptr"), MagicMock(), asset
-        )
+    result = lookup_domain(
+        LookupDomainParams(domain="example.com", type="ptr"), MagicMock(), asset
+    )
 
-    assert exc.value.message == "Unsupported MxToolbox lookup type"
+    assert result.get_status() is False
+    assert result.get_message() == (
+        "Action failure in lookup domain: Unsupported MxToolbox lookup type"
+    )
 
 
 @pytest.mark.parametrize(
@@ -237,12 +267,12 @@ def test_lookup_domain_unsupported_type(monkeypatch, asset):
 )
 def test_lookup_domain_unexpected_response(monkeypatch, asset, payload, message):
     _install_transport(monkeypatch, lambda request: httpx2.Response(200, json=payload))
-    with pytest.raises(ActionFailure) as exc:
-        lookup_domain(
-            LookupDomainParams(domain="example.com", type="dns"), MagicMock(), asset
-        )
+    result = lookup_domain(
+        LookupDomainParams(domain="example.com", type="dns"), MagicMock(), asset
+    )
 
-    assert exc.value.message == message
+    assert result.get_status() is False
+    assert result.get_message() == f"Action failure in lookup domain: {message}"
 
 
 def test_lookup_ip_request_keeps_query_string_intact(monkeypatch, asset):
@@ -280,10 +310,26 @@ def test_lookup_ip_v6_is_sent_exploded(monkeypatch, asset):
 @pytest.mark.parametrize("ip", ["not-an-ip", "999.1.1.1", "example.com"])
 def test_lookup_ip_rejects_invalid_ip(monkeypatch, asset, ip):
     _install_transport(monkeypatch, lambda request: httpx2.Response(200, json=PTR_OK))
-    with pytest.raises(ActionFailure) as exc:
-        lookup_ip(LookupIpParams(ip=ip), MagicMock(), asset)
+    result = lookup_ip(LookupIpParams(ip=ip), MagicMock(), asset)
 
-    assert exc.value.message == "Parameter 'ip' must be a valid IPv4 or IPv6 address"
+    assert result.get_status() is False
+    assert result.get_message() == (
+        "Action failure in lookup ip: "
+        "Parameter 'ip' must be a valid IPv4 or IPv6 address"
+    )
+    assert result.get_param() == {"ip": ip}
+
+
+def test_lookup_skips_rows_that_are_not_objects(monkeypatch, asset):
+    payload = {"Information": [INFORMATION_OK["Information"][0], None]}
+    _install_transport(monkeypatch, lambda request: httpx2.Response(200, json=payload))
+    soar = MagicMock()
+    output = lookup_domain(
+        LookupDomainParams(domain="example.com", type="dns"), soar, asset
+    )
+
+    assert len(output) == 1
+    assert output[0].IP_Address == "10.1.1.99"
 
 
 def test_make_request_returns_status_and_body(monkeypatch, asset):
@@ -392,7 +438,9 @@ def test_make_request_validation_failures(monkeypatch, asset, overrides, message
     assert exc.value.message == message
 
 
-@pytest.mark.parametrize("endpoint", ["../../Usage", "lookup/../../Usage", "./Usage"])
+@pytest.mark.parametrize(
+    "endpoint", ["../../Usage", "lookup/../../Usage", "./Usage", "%2e%2e/%2E%2E/Usage"]
+)
 def test_make_request_rejects_dot_segments(monkeypatch, asset, endpoint):
     _install_transport(monkeypatch, lambda request: httpx2.Response(200, text="ok"))
     with pytest.raises(ActionFailure) as exc:
@@ -401,6 +449,27 @@ def test_make_request_rejects_dot_segments(monkeypatch, asset, endpoint):
     assert exc.value.message == (
         f"Invalid endpoint: {endpoint}. Do not use '.' or '..' path segments."
     )
+
+
+@pytest.mark.parametrize(
+    ("endpoint", "message"),
+    [
+        ("   ", "The 'endpoint' parameter must not be empty"),
+        (
+            "HTTPS://mxtoolbox.com/api/v1/Usage",
+            (
+                "Invalid endpoint: HTTPS://mxtoolbox.com/api/v1/Usage. "
+                "Do not include the base URL."
+            ),
+        ),
+    ],
+)
+def test_make_request_rejects_bad_endpoint(monkeypatch, asset, endpoint, message):
+    _install_transport(monkeypatch, lambda request: httpx2.Response(200, text="ok"))
+    with pytest.raises(ActionFailure) as exc:
+        http_action(_make_request_params(endpoint=endpoint), asset)
+
+    assert exc.value.message == message
 
 
 @pytest.mark.parametrize("timeout", [0, -1])
@@ -431,7 +500,7 @@ def test_make_request_connection_error_does_not_leak_token(monkeypatch, asset):
     with pytest.raises(ActionFailure) as exc:
         http_action(_make_request_params(), asset)
 
-    assert exc.value.message == "Request failed: boom"
+    assert exc.value.message == "Request failed: ConnectError"
     assert API_TOKEN not in exc.value.message
 
 
