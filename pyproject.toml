@@ -1,6 +1,6 @@
 [project]
 name = "mxtoolbox"
-version = "2.0.11"
+version = "3.0.0"
 description = "This app implements investigative actions on domains and IPs"
 license = "Copyright (c) 2016-2026 Splunk Inc."
 requires-python = ">=3.13, <3.16, !=3.14.*"
