@@ -14,6 +14,10 @@ dependencies = [
 [tool.soar.app]
 main_module = "src.app:app"
 
+[tool.pip-licenses]
+# pip-licenses 5.x otherwise skips bundled packages such as setuptools.
+with-system = true
+
 ### YOU SHOULD NOT NEED TO TOUCH ANYTHING BELOW THIS LINE ###
 
 [dependency-groups]
@@ -31,6 +35,8 @@ dev = [
 url = "https://pypi.python.org/simple"
 
 [tool.uv]
+# Keep NOTICE generation deterministic until pip-licenses fixes license file selection.
+constraint-dependencies = ["pip-licenses<6"]
 environments = [
     "sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.13'",
     "sys_platform == 'linux' and platform_machine == 'aarch64' and python_version == '3.13'",
