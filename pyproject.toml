@@ -45,6 +45,7 @@ required-environments = [
     "sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.13'",
     "sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.15'",
 ]
+constraint-dependencies = ["pip-licenses<6"]
 
 [tool.ruff]
 output-format = "full"  # <full|concise>

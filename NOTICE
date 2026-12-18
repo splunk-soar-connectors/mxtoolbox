@@ -6,7 +6,7 @@ Third Party Software Attributions:
 
 Library: Authlib - 1.9.12
 Homepage: https://github.com/authlib/authlib
-License: BSD License; BSD-3-Clause
+License: BSD License
 License Text:
 
 BSD 3-Clause License
@@ -418,26 +418,19 @@ Homepage: https://github.com/mozilla/bleach
 License: Apache Software License
 License Text:
 
-Copyright (c) 2006-2013 James Graham and other contributors
+Copyright (c) 2014-2017, Mozilla Foundation
 
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-"Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
 
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
+    http://www.apache.org/licenses/LICENSE-2.0
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
-LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
-WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
 
 
 @@@@============================================================================
@@ -542,7 +535,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Library: colorclass - 2.2.2
 Homepage: https://github.com/matthewdeanmartin/colorclass
-License: MIT; MIT License
+License: MIT License
 License Text:
 
 The MIT License (MIT)
@@ -605,40 +598,16 @@ Homepage: https://github.com/pyca/cryptography
 License: Apache-2.0 OR BSD-3-Clause
 License Text:
 
-Copyright (c) Individual contributors.
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-
-    1. Redistributions of source code must retain the above copyright notice,
-       this list of conditions and the following disclaimer.
-
-    2. Redistributions in binary form must reproduce the above copyright
-       notice, this list of conditions and the following disclaimer in the
-       documentation and/or other materials provided with the distribution.
-
-    3. Neither the name of PyCA Cryptography nor the names of its contributors
-       may be used to endorse or promote products derived from this software
-       without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
-ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
-ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
-ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+This software is made available under the terms of *either* of the licenses
+found in LICENSE.APACHE or LICENSE.BSD. Contributions to cryptography are made
+under the terms of *both* these licenses.
 
 
 @@@@============================================================================
 
 Library: distro - 1.9.0
 Homepage: https://github.com/python-distro/distro
-License: Apache License, Version 2.0; Apache Software License
+License: Apache Software License
 License Text:
 
 Apache License
@@ -849,7 +818,7 @@ Apache License
 
 Library: easygui - 0.98.3
 Homepage: https://github.com/robertlugg/easygui
-License: BSD; BSD License
+License: BSD License
 License Text:
 
 Copyright 2021 Easygui developers and Stephen Raymond Ferg
@@ -1593,7 +1562,7 @@ Public License instead of this License.  But first, please read
 
 Library: h11 - 0.16.0
 Homepage: https://github.com/python-hyper/h11
-License: MIT; MIT License
+License: MIT License
 License Text:
 
 The MIT License (MIT)
@@ -1730,7 +1699,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Library: joserfc - 1.8.0
 Homepage: https://github.com/authlib/joserfc
-License: BSD License; BSD-3-Clause
+License: BSD License
 License Text:
 
 BSD 3-Clause License
@@ -1767,7 +1736,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Library: lark - 1.3.1
 Homepage: https://github.com/lark-parser/lark
-License: MIT; MIT License
+License: MIT License
 License Text:
 
 Copyright © 2017 Erez Shinan
@@ -1797,28 +1766,27 @@ Homepage: https://github.com/executablebooks/markdown-it-py
 License: MIT License
 License Text:
 
-Copyright (c) 2014 Vitaly Puzrin, Alex Kocharin.
+MIT License
 
-Permission is hereby granted, free of charge, to any person
-obtaining a copy of this software and associated documentation
-files (the "Software"), to deal in the Software without
-restriction, including without limitation the rights to use,
-copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the
-Software is furnished to do so, subject to the following
-conditions:
+Copyright (c) 2020 ExecutableBookProject
 
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
-OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
-HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 
 @@@@============================================================================
@@ -1880,7 +1848,7 @@ IN THE SOFTWARE.
 
 Library: msoffcrypto-tool - 6.1.2
 Homepage: https://github.com/nolze/msoffcrypto-tool
-License: MIT; MIT License
+License: MIT License
 License Text:
 
 MIT License
@@ -1905,12 +1873,46 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+Notice:
+
+This software contains derivative works from https://github.com/herumi/msoffice
+which is licensed under the BSD 3-Clause License.
+
+https://github.com/herumi/msoffice/blob/c3cdb1ea0a5285a2a1718fee2dc893fd884bdad0/COPYRIGHT
+
+Copyright (c) 2007-2015 Cybozu Labs, Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+Redistributions of source code must retain the above copyright notice, this
+list of conditions and the following disclaimer.
+Redistributions in binary form must reproduce the above copyright notice,
+this list of conditions and the following disclaimer in the documentation
+and/or other materials provided with the distribution.
+Neither the name of the Cybozu Labs, Inc. nor the names of its contributors may
+be used to endorse or promote products derived from this software without
+specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGE.
+
 
 @@@@============================================================================
 
 Library: olefile - 0.47
 Homepage: https://www.decalage.info/python/olefileio
-License: BSD; BSD License
+License: BSD License
 License Text:
 
 LICENSE for the olefile package:
@@ -1975,13 +1977,11 @@ PERFORMANCE OF THIS SOFTWARE.
 
 Library: oletools - 0.60.2
 Homepage: https://github.com/decalage2/oletools
-License: BSD; BSD License
+License: BSD License
 License Text:
 
-LICENSE for the python-oletools package:
-
-This license applies to the python-oletools package, apart from the thirdparty
-folder which contains third-party files published with their own license.
+This license applies to the python-oletools package, apart from the thirdparty folder which contains third-party files
+published with their own license.
 
 The python-oletools package is copyright (c) 2012-2024 Philippe Lagadec (http://www.decalage.info)
 
@@ -2432,7 +2432,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 Library: pcodedmp - 1.2.6
 Homepage: https://github.com/bontchev/pcodedmp
-License: GNU General Public License v3 (GPLv3); GPL
+License: GNU General Public License v3 (GPLv3)
 License Text:
 
                     GNU GENERAL PUBLIC LICENSE
@@ -3115,7 +3115,7 @@ Public License instead of this License.  But first, please read
 
 Library: pluggy - 1.7.0
 Homepage: https://github.com/pytest-dev/pluggy
-License: MIT; MIT License
+License: MIT License
 License Text:
 
 The MIT License (MIT)
@@ -3332,7 +3332,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 Library: rich - 14.3.4
 Homepage: https://github.com/Textualize/rich
-License: MIT; MIT License
+License: MIT License
 License Text:
 
 Copyright (c) 2020 Will McGugan
@@ -3358,36 +3358,9 @@ SOFTWARE.
 
 @@@@============================================================================
 
-Library: setuptools - 84.2.1
-Homepage: https://github.com/pypa/setuptools
-License: MIT
-License Text:
-
-MIT License
-
-Copyright (c) 2026 <copyright holders>
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
-associated documentation files (the "Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
-following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial
-portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
-LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
-EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
-USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-
-@@@@============================================================================
-
 Library: shellingham - 1.5.4
 Homepage: https://github.com/sarugaku/shellingham
-License: ISC License; ISC License (ISCL)
+License: ISC License (ISCL)
 License Text:
 
 Copyright (c) 2018, Tzu-ping Chung <uranusjr@gmail.com>
@@ -3619,7 +3592,7 @@ License Text:
 
 Library: toml - 0.10.2
 Homepage: https://github.com/uiri/toml
-License: MIT; MIT License
+License: MIT License
 License Text:
 
 The MIT License
