@@ -665,7 +665,6 @@ name = "mxtoolbox"
 version = "2.0.11"
 source = { virtual = "." }
 dependencies = [
-    { name = "httpx2" },
     { name = "splunk-soar-sdk" },
 ]
 
@@ -681,10 +680,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [
-    { name = "httpx2", specifier = ">=2.16.2,<3" },
-    { name = "splunk-soar-sdk", specifier = ">=10.0.0,<11" },
-]
+requires-dist = [{ name = "splunk-soar-sdk", specifier = ">=10.0.0,<11" }]
 
 [package.metadata.requires-dev]
 dev = [
