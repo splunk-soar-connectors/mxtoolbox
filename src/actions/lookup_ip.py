@@ -41,12 +41,8 @@ class LookupIpParams(Params):
 
 class LookupIpOutput(PermissiveActionOutput):
     TTL: str | None = OutputField(example_values=["24 hrs"])
-    IP_Address: str | None = OutputField(
-        cef_types=["ip", "ipv6"], example_values=["10.1.1.9"]
-    )
-    Domain_Name: str | None = OutputField(
-        cef_types=["domain"], example_values=["example.com"]
-    )
+    IP_Address: str | None = OutputField(cef_types=["ip", "ipv6"], example_values=["10.1.1.9"])
+    Domain_Name: str | None = OutputField(cef_types=["domain"], example_values=["example.com"])
 
 
 class LookupIpSummary(ActionOutput):

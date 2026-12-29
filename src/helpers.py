@@ -85,20 +85,14 @@ def make_rest_call(asset: Asset, endpoint: str) -> dict:
     if not 200 <= response.status_code <= 299:
         details = json.dumps(resp_json).replace("{", "").replace("}", "")
         raise ActionFailure(
-            MXTOOLBOX_ERR_FROM_SERVER.format(
-                status=response.status_code, detail=details
-            )
+            MXTOOLBOX_ERR_FROM_SERVER.format(status=response.status_code, detail=details)
         )
     return resp_json
 
 
-def lookup_rows(
-    asset: Asset, endpoint: str, needed: list[str]
-) -> tuple[int, list[dict]]:
+def lookup_rows(asset: Asset, endpoint: str, needed: list[str]) -> tuple[int, list[dict]]:
     response = make_rest_call(asset, endpoint)
-    information = (
-        response.get(MXTOOLBOX_JSON_RESP_KEY) if isinstance(response, dict) else None
-    )
+    information = response.get(MXTOOLBOX_JSON_RESP_KEY) if isinstance(response, dict) else None
     if not isinstance(information, list):
         raise ActionFailure(MXTOOLBOX_ERR_NO_LOOKUP_INFORMATION)
 
@@ -106,9 +100,7 @@ def lookup_rows(
     for elem in information:
         if not isinstance(elem, dict):
             continue
-        row = {
-            key.replace(" ", "_"): value for key, value in elem.items() if key in needed
-        }
+        row = {key.replace(" ", "_"): value for key, value in elem.items() if key in needed}
         if row:
             rows.append(row)
 
@@ -117,8 +109,6 @@ def lookup_rows(
     return len(information), rows
 
 
-def failed_result(
-    error: ActionFailure, action_name: str, params: Params
-) -> ActionResult:
+def failed_result(error: ActionFailure, action_name: str, params: Params) -> ActionResult:
     error.set_action_name(action_name)
     return ActionResult(False, str(error), param=params.model_dump())

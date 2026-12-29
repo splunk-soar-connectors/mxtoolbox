@@ -33,23 +33,15 @@ MXTOOLBOX_ERR_JSON_PARSE = (
     "Unable to parse reply as a Json from URL {url}. raw string reply: '{raw_text}'"
 )
 MXTOOLBOX_ERR_SERVER_CONNECTION = "Connection failed"
-MXTOOLBOX_ERR_REQUEST_TIMEOUT = (
-    "The MxToolbox request timed out after {seconds} seconds"
-)
+MXTOOLBOX_ERR_REQUEST_TIMEOUT = "The MxToolbox request timed out after {seconds} seconds"
 MXTOOLBOX_ERR_INVALID_TIMEOUT = "The 'timeout' parameter must be greater than 0"
-MXTOOLBOX_ERR_CA_BUNDLE = (
-    "Unable to load the CA bundle set in REQUESTS_CA_BUNDLE or CURL_CA_BUNDLE"
-)
+MXTOOLBOX_ERR_CA_BUNDLE = "Unable to load the CA bundle set in REQUESTS_CA_BUNDLE or CURL_CA_BUNDLE"
 MXTOOLBOX_ERR_CONNECTIVITY_TEST = "Test Connectivity Failed"
 MXTOOLBOX_ERR_LOOKUP_NO_DATA_FOUND = "Lookup did not return any useful information."
 MXTOOLBOX_ERR_UNSUPPORTED_TYPE = "Unsupported MxToolbox lookup type"
 MXTOOLBOX_ERR_INVALID_DOMAIN = "Please provide a valid domain"
 MXTOOLBOX_ERR_INVALID_IP = "Parameter 'ip' must be a valid IPv4 or IPv6 address"
-MXTOOLBOX_ERR_NO_LOOKUP_INFORMATION = (
-    "MxToolbox response did not contain lookup information"
-)
+MXTOOLBOX_ERR_NO_LOOKUP_INFORMATION = "MxToolbox response did not contain lookup information"
 MXTOOLBOX_USING_BASE_URL = "Using url: {base_url}"
 MXTOOLBOX_MESSAGE_GET_INCIDENT_TEST = "Querying google.com. . ."
-MXTOOLBOX_SUCC_CONNECTIVITY_MESSAGE = (
-    "Successfully queried google.com and received a JSON reply."
-)
+MXTOOLBOX_SUCC_CONNECTIVITY_MESSAGE = "Successfully queried google.com and received a JSON reply."

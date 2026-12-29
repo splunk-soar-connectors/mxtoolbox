@@ -56,9 +56,7 @@ def create_mxtoolbox_app() -> App:
         try:
             make_rest_call(asset, MXTOOLBOX_TEST_CONNECTION_ENDPOINT)
         except ActionFailure as error:
-            raise ActionFailure(
-                f"{error.message}. {MXTOOLBOX_ERR_CONNECTIVITY_TEST}"
-            ) from None
+            raise ActionFailure(f"{error.message}. {MXTOOLBOX_ERR_CONNECTIVITY_TEST}") from None
         logger.progress(MXTOOLBOX_SUCC_CONNECTIVITY_MESSAGE)
 
     return register_actions(app)

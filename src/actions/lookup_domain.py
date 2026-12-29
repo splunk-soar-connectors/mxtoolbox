@@ -37,12 +37,8 @@ logger = getLogger()
 
 
 class LookupDomainParams(Params):
-    domain: str = Param(
-        description="Domain to query", primary=True, cef_types=["domain"]
-    )
-    type: str = Param(
-        description="Type of domain lookup", value_list=MXTOOLBOX_LOOKUP_TYPES
-    )
+    domain: str = Param(description="Domain to query", primary=True, cef_types=["domain"])
+    type: str = Param(description="Type of domain lookup", value_list=MXTOOLBOX_LOOKUP_TYPES)
 
 
 class LookupDomainOutput(PermissiveActionOutput):
@@ -78,9 +74,7 @@ def lookup_domain(
         if domain in {".", ".."}:
             raise ActionFailure(MXTOOLBOX_ERR_INVALID_DOMAIN)
 
-        endpoint = MXTOOLBOX_BASE_ENDPOINT_URL.format(
-            type=command, domain=quote(domain, safe="")
-        )
+        endpoint = MXTOOLBOX_BASE_ENDPOINT_URL.format(type=command, domain=quote(domain, safe=""))
         needed = MXTOOLBOX_BASE_FIELDS + MXTOOLBOX_TYPE_FIELDS.get(command, [])
         total, rows = lookup_rows(asset, endpoint, needed)
     except ActionFailure as error:

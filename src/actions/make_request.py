@@ -54,14 +54,10 @@ def http_action(params: MxToolboxMakeRequestParams, asset: Asset) -> MakeRequest
     if not endpoint:
         raise ActionFailure("The 'endpoint' parameter must not be empty")
     if endpoint.lower().startswith(("http://", "https://")):
-        raise ActionFailure(
-            f"Invalid endpoint: {endpoint}. Do not include the base URL."
-        )
+        raise ActionFailure(f"Invalid endpoint: {endpoint}. Do not include the base URL.")
     path = unquote(endpoint.split("?", 1)[0].split("#", 1)[0])
     if any(segment in {".", ".."} for segment in path.split("/")):
-        raise ActionFailure(
-            f"Invalid endpoint: {endpoint}. Do not use '.' or '..' path segments."
-        )
+        raise ActionFailure(f"Invalid endpoint: {endpoint}. Do not use '.' or '..' path segments.")
     url = f"{MXTOOLBOX_BASE_URL}{endpoint.lstrip('/')}"
 
     headers: dict[str, str] = {}
@@ -88,8 +84,7 @@ def http_action(params: MxToolboxMakeRequestParams, asset: Asset) -> MakeRequest
         else:
             if not isinstance(parsed, dict):
                 raise ActionFailure(
-                    "The 'query_parameters' parameter must be a JSON object "
-                    "or a raw query string"
+                    "The 'query_parameters' parameter must be a JSON object or a raw query string"
                 )
             query_params = parsed
 
@@ -122,12 +117,8 @@ def http_action(params: MxToolboxMakeRequestParams, asset: Asset) -> MakeRequest
                 timeout=timeout,
             )
     except httpx2.TimeoutException:
-        raise ActionFailure(
-            MXTOOLBOX_ERR_REQUEST_TIMEOUT.format(seconds=timeout)
-        ) from None
+        raise ActionFailure(MXTOOLBOX_ERR_REQUEST_TIMEOUT.format(seconds=timeout)) from None
     except Exception as e:
         raise ActionFailure(f"Request failed: {type(e).__name__}") from None
 
-    return MakeRequestOutput(
-        status_code=response.status_code, response_body=response.text
-    )
+    return MakeRequestOutput(status_code=response.status_code, response_body=response.text)

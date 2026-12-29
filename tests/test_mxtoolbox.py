@@ -105,15 +105,11 @@ def test_api_error_message(monkeypatch, asset):
     )
     with pytest.raises(ActionFailure) as exc:
         helpers.make_rest_call(asset, "lookup/dns/example.com")
-    assert exc.value.message == (
-        'API failed, Status code: 401, Detail: "Error": "Invalid ApiKey"'
-    )
+    assert exc.value.message == ('API failed, Status code: 401, Detail: "Error": "Invalid ApiKey"')
 
 
 def test_non_json_response_message(monkeypatch, asset):
-    _install_transport(
-        monkeypatch, lambda request: httpx2.Response(502, text="bad gateway")
-    )
+    _install_transport(monkeypatch, lambda request: httpx2.Response(502, text="bad gateway"))
     with pytest.raises(ActionFailure) as exc:
         helpers.make_rest_call(asset, "lookup/dns/example.com")
     assert exc.value.message.startswith(
@@ -134,9 +130,7 @@ def test_connection_error_message(monkeypatch, asset):
 
 def test_invalid_token_is_not_leaked(monkeypatch, asset):
     asset.api_token = "t\u00f6ken-secret"  # pragma: allowlist secret
-    _install_transport(
-        monkeypatch, lambda request: httpx2.Response(200, json=INFORMATION_OK)
-    )
+    _install_transport(monkeypatch, lambda request: httpx2.Response(200, json=INFORMATION_OK))
     with pytest.raises(ActionFailure) as exc:
         helpers.make_rest_call(asset, "lookup/dns/example.com")
     assert exc.value.message == "Connection failed. Error: UnicodeEncodeError"
@@ -200,9 +194,7 @@ def test_lookup_domain_success(monkeypatch, asset):
 
     _install_transport(monkeypatch, handler)
     soar = MagicMock()
-    output = lookup_domain(
-        LookupDomainParams(domain="example.com", type="dns"), soar, asset
-    )
+    output = lookup_domain(LookupDomainParams(domain="example.com", type="dns"), soar, asset)
 
     assert seen["path"] == "/api/v1/lookup/dns/example.com"
     assert len(output) == 2
@@ -213,15 +205,9 @@ def test_lookup_domain_success(monkeypatch, asset):
 
 
 def test_lookup_domain_type_specific_fields(monkeypatch, asset):
-    payload = {
-        "Information": [
-            {"Type": "SOA", "Primary NS": "ns1.example.com", "Ignored": "x"}
-        ]
-    }
+    payload = {"Information": [{"Type": "SOA", "Primary NS": "ns1.example.com", "Ignored": "x"}]}
     _install_transport(monkeypatch, lambda request: httpx2.Response(200, json=payload))
-    output = lookup_domain(
-        LookupDomainParams(domain="example.com", type="soa"), MagicMock(), asset
-    )
+    output = lookup_domain(LookupDomainParams(domain="example.com", type="soa"), MagicMock(), asset)
 
     assert output[0].model_dump()["Primary_NS"] == "ns1.example.com"
     assert "Ignored" not in output[0].model_dump()
@@ -229,12 +215,8 @@ def test_lookup_domain_type_specific_fields(monkeypatch, asset):
 
 @pytest.mark.parametrize("domain", [".", ".."])
 def test_lookup_domain_rejects_dot_segments(monkeypatch, asset, domain):
-    _install_transport(
-        monkeypatch, lambda request: httpx2.Response(200, json=INFORMATION_OK)
-    )
-    result = lookup_domain(
-        LookupDomainParams(domain=domain, type="dns"), MagicMock(), asset
-    )
+    _install_transport(monkeypatch, lambda request: httpx2.Response(200, json=INFORMATION_OK))
+    result = lookup_domain(LookupDomainParams(domain=domain, type="dns"), MagicMock(), asset)
 
     assert result.get_status() is False
     assert result.get_message() == (
@@ -244,12 +226,8 @@ def test_lookup_domain_rejects_dot_segments(monkeypatch, asset, domain):
 
 
 def test_lookup_domain_unsupported_type(monkeypatch, asset):
-    _install_transport(
-        monkeypatch, lambda request: httpx2.Response(200, json=INFORMATION_OK)
-    )
-    result = lookup_domain(
-        LookupDomainParams(domain="example.com", type="ptr"), MagicMock(), asset
-    )
+    _install_transport(monkeypatch, lambda request: httpx2.Response(200, json=INFORMATION_OK))
+    result = lookup_domain(LookupDomainParams(domain="example.com", type="ptr"), MagicMock(), asset)
 
     assert result.get_status() is False
     assert result.get_message() == (
@@ -267,9 +245,7 @@ def test_lookup_domain_unsupported_type(monkeypatch, asset):
 )
 def test_lookup_domain_unexpected_response(monkeypatch, asset, payload, message):
     _install_transport(monkeypatch, lambda request: httpx2.Response(200, json=payload))
-    result = lookup_domain(
-        LookupDomainParams(domain="example.com", type="dns"), MagicMock(), asset
-    )
+    result = lookup_domain(LookupDomainParams(domain="example.com", type="dns"), MagicMock(), asset)
 
     assert result.get_status() is False
     assert result.get_message() == f"Action failure in lookup domain: {message}"
@@ -314,8 +290,7 @@ def test_lookup_ip_rejects_invalid_ip(monkeypatch, asset, ip):
 
     assert result.get_status() is False
     assert result.get_message() == (
-        "Action failure in lookup ip: "
-        "Parameter 'ip' must be a valid IPv4 or IPv6 address"
+        "Action failure in lookup ip: Parameter 'ip' must be a valid IPv4 or IPv6 address"
     )
     assert result.get_param() == {"ip": ip}
 
@@ -324,9 +299,7 @@ def test_lookup_skips_rows_that_are_not_objects(monkeypatch, asset):
     payload = {"Information": [INFORMATION_OK["Information"][0], None]}
     _install_transport(monkeypatch, lambda request: httpx2.Response(200, json=payload))
     soar = MagicMock()
-    output = lookup_domain(
-        LookupDomainParams(domain="example.com", type="dns"), soar, asset
-    )
+    output = lookup_domain(LookupDomainParams(domain="example.com", type="dns"), soar, asset)
 
     assert len(output) == 1
     assert output[0].IP_Address == "10.1.1.99"
@@ -408,9 +381,7 @@ def test_make_request_query_parameters_and_body(monkeypatch, asset):
 
 
 def test_make_request_verify_ssl_flag(monkeypatch, asset):
-    captured = _install_transport(
-        monkeypatch, lambda request: httpx2.Response(200, text="ok")
-    )
+    captured = _install_transport(monkeypatch, lambda request: httpx2.Response(200, text="ok"))
     http_action(_make_request_params(verify_ssl=False), asset)
 
     assert captured["verify"] is False
@@ -421,10 +392,7 @@ def test_make_request_verify_ssl_flag(monkeypatch, asset):
     [
         (
             {"endpoint": "https://mxtoolbox.com/api/v1/Usage"},
-            (
-                "Invalid endpoint: https://mxtoolbox.com/api/v1/Usage. "
-                "Do not include the base URL."
-            ),
+            ("Invalid endpoint: https://mxtoolbox.com/api/v1/Usage. Do not include the base URL."),
         ),
         ({"headers": "not-json"}, "The 'headers' parameter must be valid JSON"),
         ({"body": "not-json"}, "The 'body' parameter must be valid JSON"),
@@ -457,10 +425,7 @@ def test_make_request_rejects_dot_segments(monkeypatch, asset, endpoint):
         ("   ", "The 'endpoint' parameter must not be empty"),
         (
             "HTTPS://mxtoolbox.com/api/v1/Usage",
-            (
-                "Invalid endpoint: HTTPS://mxtoolbox.com/api/v1/Usage. "
-                "Do not include the base URL."
-            ),
+            ("Invalid endpoint: HTTPS://mxtoolbox.com/api/v1/Usage. Do not include the base URL."),
         ),
     ],
 )
@@ -511,23 +476,15 @@ def _connectivity_handler(asset):
 
 
 def test_test_connectivity_success(monkeypatch, asset):
-    _install_transport(
-        monkeypatch, lambda request: httpx2.Response(200, json=INFORMATION_OK)
-    )
+    _install_transport(monkeypatch, lambda request: httpx2.Response(200, json=INFORMATION_OK))
     _app, handler = _connectivity_handler(asset)
 
     assert handler(None, soar=MagicMock()) is True
 
 
 def test_test_connectivity_failure_message(monkeypatch, asset):
-    _install_transport(
-        monkeypatch, lambda request: httpx2.Response(502, text="bad gateway")
-    )
+    _install_transport(monkeypatch, lambda request: httpx2.Response(502, text="bad gateway"))
     app, handler = _connectivity_handler(asset)
 
     assert handler(None, soar=MagicMock()) is False
-    assert (
-        app.actions_manager.get_results()[-1]
-        .get_message()
-        .endswith("Test Connectivity Failed")
-    )
+    assert app.actions_manager.get_results()[-1].get_message().endswith("Test Connectivity Failed")
